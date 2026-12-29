@@ -1,0 +1,55 @@
+:root { --ink: #17203a; --soft: #687089; --paper: #eef0f4; --card: #fff; --buy: #1f9d5b; --sell: #1c2b6b; font-family: "Sora", sans-serif; color: var(--ink); background: var(--paper); }
+* { box-sizing: border-box; }
+body { margin: 0; }
+h1, h2, p { margin: 0; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; border: 1.5px solid var(--ink); background: var(--card); border-radius: 8px; padding: 8px 13px; font-size: 14px; }
+button.on { background: var(--ink); color: #fff; }
+.loading { padding: 40px; }
+main { max-width: 1160px; margin: 0 auto; padding: 20px; display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr) 360px; align-items: start; }
+header, .days, .history { grid-column: 1 / -1; }
+h1 { font-weight: 800; font-size: 34px; letter-spacing: -0.03em; }
+header p { color: var(--soft); max-width: 72ch; font-size: 14px; }
+.days { display: flex; flex-wrap: wrap; gap: 6px; }
+.days input { border: 1.5px solid var(--ink); border-radius: 8px; padding: 6px 10px; background: var(--card); font-size: 14px; }
+.stage, aside, .history { background: var(--card); border-radius: 16px; padding: 18px; }
+.stage { text-align: center; }
+h2 { font-size: 17px; }
+.brushes { display: flex; justify-content: center; gap: 8px; margin-top: 10px; }
+.brush.buy.on { background: var(--buy); border-color: var(--buy); }
+.brush.sell.on { background: var(--sell); border-color: var(--sell); }
+.ring { width: 100%; max-width: 620px; touch-action: none; user-select: none; }
+.ring text { text-anchor: middle; dominant-baseline: middle; pointer-events: none; }
+.ring .hit { fill: transparent; cursor: pointer; }
+.ring .hit:focus-visible { stroke: var(--ink); stroke-width: 3; outline: none; }
+.ring .buy { fill: var(--buy); } .ring .sell { fill: var(--sell); } .ring .empty { fill: #e4e7ee; }
+.ring .price { font-size: 13px; fill: var(--soft); }
+.ring .mark { font-size: 26px; font-weight: 800; fill: #fff; }
+.ring .clock { font-size: 11px; fill: #fff; font-weight: 600; }
+.ring .now path:not(.hit) { stroke: var(--ink); stroke-width: 4; }
+.cell rect { fill: var(--ink); } .cell .case { fill: #fff; stroke: var(--ink); stroke-width: 5; } .cell .fill { fill: #7ed957; transition: y 0.3s, height 0.3s; }
+.cell text { font-size: 22px; font-weight: 800; }
+.ring .money { font-size: 28px; font-weight: 800; }
+.ring .caption { font-size: 12px; fill: var(--soft); }
+.hint { color: var(--soft); font-size: 12px; margin-top: 6px; }
+aside { display: grid; gap: 12px; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.primary { background: var(--ink); color: #fff; font-weight: 600; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th { text-align: left; font-weight: 400; padding: 9px 8px 9px 0; border-bottom: 1px solid #e4e7ee; }
+td { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; border-bottom: 1px solid #e4e7ee; white-space: nowrap; }
+tr.you th, tr.you td { font-size: 17px; font-weight: 800; }
+fieldset { border: 1px solid #d9dde7; border-radius: 10px; padding: 8px 12px 12px; display: grid; gap: 10px; margin: 0; min-width: 0; }
+legend { font-weight: 600; font-size: 13px; }
+label { display: grid; grid-template-columns: 1fr auto; font-size: 12px; row-gap: 2px; }
+label input { grid-column: 1 / -1; width: 100%; accent-color: var(--ink); }
+.legend { font-size: 12px; color: var(--soft); margin-top: 6px; }
+i { display: inline-block; width: 10px; height: 10px; margin: 0 4px 0 12px; }
+.legend i:first-child { margin-left: 0; }
+.a { background: var(--ink); } .b { background: var(--buy); } .c { background: #b9bfce; }
+.years { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 10px; margin-top: 12px; text-align: center; }
+.bars { height: 120px; display: flex; align-items: flex-end; justify-content: center; gap: 3px; border-bottom: 1.5px solid var(--ink); }
+.bars span { width: 26%; max-width: 22px; }
+.years b { display: block; font-size: 13px; margin-top: 4px; }
+.years small { color: var(--soft); font-size: 11px; }
+@media (max-width: 880px) { main { grid-template-columns: minmax(0, 1fr); padding: 10px; } .stage { padding: 12px 4px; } .ring .price { font-size: 17px; } .years { gap: 3px; } .years b { font-size: 11px; } }
